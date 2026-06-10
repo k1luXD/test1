@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact · Asik Jewelry — Since 1947 · Downtown LA</title>
+<meta name="description" content="Visit Asik Jewelry in the Downtown LA Jewelry District. Engagement rings, tennis bracelets, and custom designs since 1947. Call, DM, or stop by Booth B6.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FCFCFD;
+    --ink:#15171C;
+    --ink-soft:#3A3F47;
+    --powder:#BFD7EA;
+    --powder-deep:#9CC0DC;
+    --mist:#EAF0F4;
+    --mist-2:#F3F7FA;
+    --slate:#4A6B82;
+    --slate-deep:#2F4D63;
+    --gold:#B79A6B;
+    --line:#E2E8ED;
+    --serif:'Cormorant Garamond', Georgia, serif;
+    --sans:'Jost', 'Helvetica Neue', Arial, sans-serif;
+    --shadow-sm:0 1px 2px rgba(20,30,40,.04), 0 4px 14px rgba(20,40,60,.06);
+    --shadow-md:0 6px 18px rgba(20,40,60,.08), 0 20px 50px rgba(20,40,60,.10);
+    --r:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    font-weight:300;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:2px solid var(--slate);outline-offset:3px;border-radius:4px}
+  .wrap{width:min(1120px, 100% - 3rem);margin-inline:auto}
+  img,svg{display:block}
+  .eyebrow{
+    font-size:.7rem;font-weight:500;letter-spacing:.32em;
+    text-transform:uppercase;color:var(--slate);
+  }
+  .serif{font-family:var(--serif)}
+
+  /* ---------- decorative background ---------- */
+  body::before{
+    content:'';position:fixed;inset:0;z-index:-2;
+    background:
+      radial-gradient(1200px 600px at 12% -8%, rgba(191,215,234,.45), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(183,154,107,.10), transparent 55%),
+      linear-gradient(180deg, #FFFFFF 0%, var(--paper) 40%, #F7FAFC 100%);
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:saturate(140%) blur(10px);
+    background:rgba(252,252,253,.78);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease, box-shadow .3s ease;
+  }
+  header.scrolled{border-color:var(--line);box-shadow:0 1px 0 rgba(20,40,60,.02), 0 8px 24px rgba(20,40,60,.05)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:1.05rem 0}
+  .brand{display:flex;align-items:center;gap:.7rem}
+  .brand .crest{
+    width:34px;height:34px;flex:none;border-radius:50%;
+    display:grid;place-items:center;color:var(--slate);
+    background:radial-gradient(circle at 35% 30%, #fff, var(--mist));
+    box-shadow:inset 0 0 0 1px var(--powder), var(--shadow-sm);
+    font-size:.8rem;
+  }
+  .brand b{
+    font-family:var(--serif);font-weight:600;font-size:1.15rem;
+    letter-spacing:.16em;text-transform:uppercase;line-height:1;
+  }
+  .brand small{display:block;font-size:.56rem;letter-spacing:.34em;color:#8A94A0;text-transform:uppercase;margin-top:.18rem}
+  .nav-links{display:none;align-items:center;gap:2.2rem}
+  .nav-links a{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:400;color:var(--ink-soft);position:relative;padding:.2rem 0}
+  .nav-links a::after{content:'';position:absolute;left:0;right:100%;bottom:-2px;height:1px;background:var(--slate);transition:right .3s ease}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-links a:hover::after{right:0}
+  .nav .cta{
+    display:none;align-items:center;gap:.5rem;
+    background:var(--ink);color:#fff;padding:.62rem 1.2rem;border-radius:999px;
+    font-size:.7rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
+    box-shadow:var(--shadow-sm);transition:transform .2s ease, background .25s ease;
+  }
+  .nav .cta:hover{background:var(--slate-deep);transform:translateY(-1px)}
+  @media(min-width:880px){.nav-links{display:flex}.nav .cta{display:inline-flex}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:4.5rem 0 3.5rem;text-align:center;position:relative}
+  .hero .since{
+    display:inline-flex;align-items:center;gap:.9rem;margin-bottom:1.4rem;
+    font-size:.66rem;font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:var(--slate);
+  }
+  .hero .since::before,.hero .since::after{content:'';width:2.4rem;height:1px;background:linear-gradient(90deg,transparent,var(--powder-deep))}
+  .hero .since::after{background:linear-gradient(90deg,var(--powder-deep),transparent)}
+  .hero h1{
+    font-family:var(--serif);font-weight:500;
+    font-size:clamp(2.8rem,8vw,5.2rem);
+    line-height:1.04;letter-spacing:.01em;
+  }
+  .hero h1 em{font-style:italic;color:var(--slate)}
+  .hero p.lede{
+    max-width:40ch;margin:1.5rem auto 0;font-size:1.06rem;color:var(--ink-soft);
+  }
+  .hero .actions{display:flex;flex-wrap:wrap;gap:.9rem;justify-content:center;margin-top:2.2rem}
+  .btn{
+    display:inline-flex;align-items:center;gap:.6rem;
+    padding:.95rem 1.7rem;border-radius:999px;
+    font-size:.76rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
+    transition:transform .2s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+  }
+  .btn-primary{background:var(--ink);color:#fff;box-shadow:var(--shadow-md)}
+  .btn-primary:hover{background:var(--slate-deep);transform:translateY(-2px)}
+  .btn-ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line),var(--shadow-sm)}
+  .btn-ghost:hover{box-shadow:inset 0 0 0 1px var(--powder-deep),var(--shadow-md);transform:translateY(-2px)}
+
+  /* ---------- contact section ---------- */
+  .contact{padding:1rem 0 4.5rem}
+  .grid{display:grid;gap:1.4rem;align-items:start}
+  @media(min-width:900px){.grid{grid-template-columns:1.05fr .95fr;gap:2rem}}
+
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--r);
+    box-shadow:var(--shadow-sm);
+  }
+  .panel{padding:clamp(1.6rem,4vw,2.4rem)}
+  .panel h2{
+    font-family:var(--serif);font-weight:600;font-size:1.9rem;letter-spacing:.01em;line-height:1.1;margin-top:.5rem;
+  }
+  .panel .sub{color:var(--ink-soft);font-size:.96rem;margin-top:.5rem}
+
+  /* info rows */
+  .info-list{margin-top:1.6rem;display:grid;gap:.2rem}
+  .info{
+    display:flex;gap:1rem;align-items:flex-start;
+    padding:1rem .4rem;border-top:1px solid var(--mist);transition:background .2s ease;border-radius:10px;
+  }
+  .info:hover{background:var(--mist-2)}
+  .info:first-child{border-top:none}
+  .info .ic{
+    width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(160deg,var(--mist-2),var(--mist));
+    box-shadow:inset 0 0 0 1px var(--line);color:var(--slate);
+  }
+  .info .ic svg{width:20px;height:20px}
+  .info .t{flex:1;min-width:0}
+  .info .t .k{font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:#8A94A0;font-weight:500}
+  .info .t .v{font-size:1.02rem;color:var(--ink);margin-top:.15rem;font-weight:400}
+  .info .t .v a:hover{color:var(--slate)}
+  .info .t .meta{font-size:.85rem;color:var(--ink-soft)}
+  .chip{display:inline-block;margin-top:.5rem;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--slate-deep);background:var(--mist);border-radius:999px;padding:.28rem .7rem;font-weight:500}
+  .chip.open{color:#2f6b46;background:#E6F3EB}
+
+  .socials{display:flex;gap:.6rem;margin-top:1.6rem;flex-wrap:wrap}
+  .socials a{
+    display:inline-flex;align-items:center;gap:.5rem;
+    border:1px solid var(--line);border-radius:999px;padding:.55rem 1rem;
+    font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);
+    transition:all .2s ease;background:#fff;
+  }
+  .socials a:hover{border-color:var(--powder-deep);color:var(--ink);box-shadow:var(--shadow-sm);transform:translateY(-1px)}
+  .socials a svg{width:16px;height:16px}
+
+  /* form */
+  form{display:grid;gap:1.05rem;margin-top:1.6rem}
+  .field{display:grid;gap:.4rem}
+  .field label{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);font-weight:500}
+  .field .req{color:var(--gold)}
+  .field input,.field select,.field textarea{
+    font-family:var(--sans);font-size:.98rem;font-weight:300;color:var(--ink);
+    background:var(--mist-2);border:1px solid var(--line);border-radius:12px;
+    padding:.85rem 1rem;width:100%;transition:border-color .2s ease, background .2s ease, box-shadow .2s ease;
+  }
+  .field textarea{min-height:120px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:none;border-color:var(--powder-deep);background:#fff;box-shadow:0 0 0 4px rgba(191,215,234,.35);
+  }
+  .field-row{display:grid;gap:1.05rem}
+  @media(min-width:560px){.field-row{grid-template-columns:1fr 1fr}}
+  form .btn-primary{justify-content:center;width:100%;border:none;cursor:pointer;font-family:var(--sans);margin-top:.2rem}
+  .form-note{font-size:.78rem;color:#8A94A0;text-align:center}
+  .form-success{
+    display:none;text-align:center;padding:2.5rem 1rem;
+  }
+  .form-success.show{display:block;animation:fade .5s ease}
+  .form-success .tick{
+    width:60px;height:60px;margin:0 auto 1rem;border-radius:50%;display:grid;place-items:center;
+    background:#E6F3EB;color:#2f6b46;
+  }
+  .form-success h3{font-family:var(--serif);font-size:1.7rem;font-weight:600}
+  .form-success p{color:var(--ink-soft);margin-top:.4rem}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* map */
+  .map{margin-top:1.4rem;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+  .map iframe{width:100%;height:300px;border:0;display:block;filter:grayscale(.25) contrast(1.02)}
+
+  /* ---------- collections ---------- */
+  .collections{padding:1rem 0 5rem;text-align:center}
+  .collections .head{max-width:46ch;margin:0 auto 2.4rem}
+  .collections h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,5vw,3rem);margin-top:.5rem}
+  .collections .head p{color:var(--ink-soft);margin-top:.6rem}
+  .bricks{display:grid;gap:1.2rem}
+  @media(min-width:760px){.bricks{grid-template-columns:repeat(3,1fr)}}
+  .brick{
+    position:relative;overflow:hidden;
+    background:#fff;border:1px solid var(--line);border-radius:var(--r);
+    padding:2.8rem 1.6rem 2.4rem;box-shadow:var(--shadow-sm);
+    transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    display:block;
+  }
+  .brick::before{
+    content:'';position:absolute;inset:0 0 auto 0;height:3px;
+    background:linear-gradient(90deg,var(--powder),var(--gold));
+    transform:scaleX(0);transform-origin:left;transition:transform .4s ease;
+  }
+  .brick:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:transparent}
+  .brick:hover::before{transform:scaleX(1)}
+  .brick .gem{
+    width:54px;height:54px;margin:0 auto 1.2rem;border-radius:14px;display:grid;place-items:center;
+    background:linear-gradient(160deg,var(--mist-2),var(--mist));color:var(--slate);
+    box-shadow:inset 0 0 0 1px var(--line);transition:transform .4s ease;
+  }
+  .brick:hover .gem{transform:rotate(8deg) scale(1.06)}
+  .brick h3{font-family:var(--serif);font-weight:600;font-size:1.5rem;letter-spacing:.02em}
+  .brick p{color:var(--ink-soft);font-size:.92rem;margin-top:.5rem}
+  .brick .hint{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.1rem;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--slate);font-weight:500}
+  .brick .hint svg{width:14px;height:14px;transition:transform .25s ease}
+  .brick:hover .hint svg{transform:translateX(4px)}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink);color:#C9D2DC;padding:3.5rem 0 2.2rem;margin-top:1rem}
+  .foot-grid{display:grid;gap:2rem;text-align:center}
+  @media(min-width:760px){.foot-grid{grid-template-columns:1.3fr 1fr 1fr;text-align:left;gap:2.5rem}}
+  .foot-brand b{font-family:var(--serif);font-weight:600;font-size:1.6rem;letter-spacing:.14em;text-transform:uppercase;color:#fff;display:block}
+  .foot-brand small{font-size:.62rem;letter-spacing:.34em;text-transform:uppercase;color:var(--powder)}
+  .foot-brand p{margin-top:1rem;font-size:.9rem;color:#9AA6B2;max-width:34ch;margin-inline:auto}
+  @media(min-width:760px){.foot-brand p{margin-inline:0}}
+  .foot-col h4{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:#fff;margin-bottom:1rem}
+  .foot-col a,.foot-col p{display:block;font-size:.9rem;color:#9AA6B2;padding:.2rem 0;transition:color .2s ease}
+  .foot-col a:hover{color:var(--powder)}
+  .foot-bar{border-top:1px solid rgba(255,255,255,.08);margin-top:2.5rem;padding-top:1.5rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;align-items:center;text-align:center}
+  .foot-bar p{font-size:.76rem;color:#7B8794;letter-spacing:.06em}
+  .foot-bar .dot{color:var(--slate)}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Asik Jewelry home">
+      <span class="crest">◆</span>
+      <span>
+        <b>Asik Jewelry</b>
+        <small>Since 1947</small>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#collections">Collections</a>
+      <a href="#visit">Visit</a>
+      <a href="#message">Message</a>
+    </nav>
+    <a class="cta" href="https://ig.me/m/asikjewelry" target="_blank" rel="noopener">DM for a quote</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero wrap">
+    <span class="since reveal">Downtown LA Jewelry District</span>
+    <h1 class="reveal">Let's make something <em>unforgettable</em>.</h1>
+    <p class="lede reveal">Three generations of fine jewelers in the heart of Los Angeles. Engagement rings, tennis bracelets, and one-of-a-kind custom pieces — crafted to last a lifetime.</p>
+    <div class="actions reveal">
+      <a class="btn btn-primary" href="https://ig.me/m/asikjewelry" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        Message us
+      </a>
+      <a class="btn btn-ghost" href="#visit">Visit the booth</a>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact wrap" id="visit">
+    <div class="grid">
+
+      <!-- info + map -->
+      <div class="reveal">
+        <div class="card panel">
+          <span class="eyebrow">Come say hello</span>
+          <h2>Find us at Booth B6</h2>
+          <p class="sub">Walk-ins welcome. For a faster quote, send us a message before you visit and we'll have pieces ready to show you.</p>
+
+          <div class="info-list">
+            <div class="info">
+              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <div class="t">
+                <div class="k">Showroom</div>
+                <div class="v">637 S Hill St, Booth B6</div>
+                <div class="meta">Downtown LA Jewelry District · Los Angeles, CA 90014</div>
+                <a class="chip" href="https://maps.google.com/?q=Asik+Jewelry+637+S+Hill+St+Los+Angeles" target="_blank" rel="noopener">Get directions →</a>
+              </div>
+            </div>
+            <div class="info">
+              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+              <div class="t">
+                <div class="k">Call us</div>
+                <div class="v"><a href="tel:+12136235407">(213) 623-5407</a></div>
+                <div class="meta">Prefer to text? DM <a href="https://www.instagram.com/asikjewelry/" target="_blank" rel="noopener" style="color:var(--slate)">@asikjewelry</a> anytime.</div>
+              </div>
+            </div>
+            <div class="info">
+              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+              <div class="t">
+                <div class="k">Hours</div>
+                <div class="v">Monday – Saturday · 10:30 – 5:00</div>
+                <div class="meta">Closed Sundays</div>
+                <span class="chip open" id="openChip">Checking hours…</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="socials">
+            <a href="https://www.instagram.com/asikjewelry/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+            <a href="https://www.facebook.com/asikjewelry/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>Facebook</a>
+            <a href="https://www.yelp.com/biz/asik-jewelry-los-angeles" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.2 2.3c.9-.2 1.8.4 1.9 1.3l.6 8.3c.1.9-1 1.4-1.7.8L8.3 9.6c-.5-.4-.6-1.1-.2-1.6 1-1.3 2-2.6 3.1-3.9.0 0 .0-.1.0-.1zM10 14.2c.5-.6 1.4-.5 1.8.1l.1.2c.4.7.1 1.5-.6 1.8L7 18.1c-.8.3-1.6-.4-1.5-1.3.2-1.4.5-2.7.8-4.1.2-.8 1.2-1 1.8-.4zm6.4 1.3 3.4 2c.8.5.7 1.6-.2 1.9-1.3.5-2.6.9-3.9 1.3-.8.2-1.5-.5-1.4-1.3l.3-2.9c.1-.9 1.1-1.3 1.8-.8zM13 18.7c.7-.3 1.5.2 1.5 1l.1 4c.0.9-.9 1.5-1.7 1.1-1.2-.6-2.4-1.2-3.5-1.9-.7-.4-.6-1.5.2-1.8l3.3-1.4zm5.9-9.5c.8.4.9 1.5.1 2L15.6 13c-.7.5-1.7-.1-1.6-.9l.3-4c.1-.8.9-1.3 1.6-.9l3 1.9z"/></svg>Yelp</a>
+          </div>
+
+          <div class="map">
+            <iframe title="Map to Asik Jewelry, 637 S Hill St, Los Angeles" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=637+S+Hill+St,+Los+Angeles,+CA+90014&output=embed"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- message form -->
+      <div class="reveal" id="message">
+        <div class="card panel">
+          <span class="eyebrow">Tell us what you're dreaming of</span>
+          <h2>Request a quote</h2>
+          <p class="sub">Share a few details and we'll reply with options and pricing — usually within one business day.</p>
+
+          <form id="quoteForm" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="name">Name <span class="req">*</span></label>
+                <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+              </div>
+              <div class="field">
+                <label for="phone">Phone</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(213) 555-0123">
+              </div>
+            </div>
+            <div class="field">
+              <label for="email">Email <span class="req">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            </div>
+            <div class="field">
+              <label for="interest">I'm interested in</label>
+              <select id="interest" name="interest">
+                <option>Engagement ring</option>
+                <option>Tennis bracelet</option>
+                <option>Custom design</option>
+                <option>Repair / appraisal</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="message-text">Details <span class="req">*</span></label>
+              <textarea id="message-text" name="message" placeholder="Budget, style, metal, stone, timeline — tell us anything that helps." required></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">Send request</button>
+            <p class="form-note">Or DM us on Instagram <a href="https://ig.me/m/asikjewelry" target="_blank" rel="noopener" style="color:var(--slate)">@asikjewelry</a></p>
+          </form>
+
+          <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+            <div class="tick"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <h3>Thank you!</h3>
+            <p>Your request is ready to send. We'll reach out shortly — or message us directly on Instagram for the fastest reply.</p>
+            <a class="btn btn-primary" href="https://ig.me/m/asikjewelry" target="_blank" rel="noopener" style="margin-top:1.4rem">Open Instagram DM</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ COLLECTIONS ============ -->
+  <section class="collections wrap" id="collections">
+    <div class="head reveal">
+      <span class="eyebrow">What we make</span>
+      <h2>Our collections</h2>
+      <p>Every piece is hand-selected or made to order in our Downtown LA workshop.</p>
+    </div>
+    <div class="bricks">
+      <a class="brick reveal" href="https://ig.me/m/asikjewelry" target="_blank" rel="noopener">
+        <span class="gem"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l3 4.5L12 21 9 7.5 12 3z"/><path d="M5 7.5h14"/><path d="M9 7.5 12 21l3-13.5"/></svg></span>
+        <h3>Engagement Rings</h3>
+        <p>Solitaires, halos, and custom settings — sized and certified to your stone.</p>
+        <span class="hint">Start a design <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+      <a class="brick reveal" href="https://ig.me/m/asikjewelry" target="_blank" rel="noopener">
+        <span class="gem"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/></svg></span>
+        <h3>Tennis Bracelets</h3>
+        <p>Brilliant lines of diamonds, set in white, yellow, or rose gold.</p>
+        <span class="hint">See styles <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+      <a class="brick reveal" href="https://ig.me/m/asikjewelry" target="_blank" rel="noopener">
+        <span class="gem"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l2.4 6.9L21 9.3l-5.2 4.3L17.5 21 12 16.9 6.5 21l1.7-7.4L3 9.3l6.6-.4L12 2z"/></svg></span>
+        <h3>Custom Designs</h3>
+        <p>Bring us an idea, an heirloom, or a sketch — we'll bring it to life.</p>
+        <span class="hint">DM us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <b>Asik Jewelry</b>
+        <small>Since 1947</small>
+        <p>A family of jewelers serving Los Angeles for three generations from the Downtown Jewelry District.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Visit</h4>
+        <p>637 S Hill St, Booth B6</p>
+        <p>Los Angeles, CA 90014</p>
+        <a href="tel:+12136235407">(213) 623-5407</a>
+        <p>Mon–Sat · 10:30–5</p>
+      </div>
+      <div class="foot-col">
+        <h4>Follow</h4>
+        <a href="https://www.instagram.com/asikjewelry/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/asikjewelry/" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.yelp.com/biz/asik-jewelry-los-angeles" target="_blank" rel="noopener">Yelp</a>
+        <a href="https://ig.me/m/asikjewelry" target="_blank" rel="noopener">DM for a quote</a>
+      </div>
+    </div>
+    <div class="foot-bar">
+      <p>© 2026 Asik Jewelry</p>
+      <span class="dot">◆</span>
+      <p>Downtown LA Jewelry District</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // header shadow on scroll
+  const hdr = document.getElementById('hdr');
+  const onScroll = () => hdr.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // open/closed status — store hours Mon–Sat 10:30–17:00 (America/Los_Angeles)
+  (function(){
+    const chip = document.getElementById('openChip');
+    try{
+      const now = new Date(new Date().toLocaleString('en-US', {timeZone:'America/Los_Angeles'}));
+      const day = now.getDay(); // 0 Sun .. 6 Sat
+      const mins = now.getHours()*60 + now.getMinutes();
+      const open = day >= 1 && day <= 6 && mins >= 630 && mins < 1020;
+      if(open){ chip.textContent = 'Open now'; chip.classList.add('open'); }
+      else { chip.textContent = 'Closed now'; chip.classList.remove('open'); }
+    }catch(_){ chip.style.display = 'none'; }
+  })();
+
+  // form — graceful, no backend: validate then show confirmation + DM nudge
+  const form = document.getElementById('quoteForm');
+  const success = document.getElementById('formSuccess');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if(!form.checkValidity()){ form.reportValidity(); return; }
+    form.style.display = 'none';
+    success.classList.add('show');
+    success.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+</script>
+</body>
+</html>
